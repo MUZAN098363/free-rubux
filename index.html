@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080808">
 <title>ROBUX DEALER | Robux Packages</title>
 <meta name="description" content="Choose a Robux package and order through WhatsApp with ROBUX DEALER.">
@@ -31,27 +31,38 @@ section{padding:43px 0}.heading{text-align:center;font-size:clamp(25px,5vw,36px)
 .note{font-size:12px;line-height:1.6;color:#aaa;margin:17px 0 0}footer{text-align:center;border-top:1px solid #32151d;color:#999;padding:24px 8px;font-size:12px}
 .modalbg{display:none;position:fixed;inset:0;background:#000d;z-index:5;place-items:center;padding:15px}.modal{width:min(460px,100%);background:#151515;border:1px solid #9c1b32;border-radius:19px;padding:22px}.field{width:100%;padding:13px;background:#252525;color:#fff;border:1px solid #555;border-radius:9px;margin:7px 0 14px}.actions{display:flex;gap:10px}.actions button{flex:1;border:0;border-radius:25px;padding:13px;color:white;background:#c90025;font-weight:bold;cursor:pointer}.actions .cancel{background:#383838}
 @media(max-width:600px){.paygrid{grid-template-columns:1fr}.details{text-align:center}.hero{padding:44px 14px}}
+
+.admin-link{background:none;border:0;color:#666;cursor:pointer;font-size:11px;margin-top:8px;text-decoration:underline}
+#adminRoot .bar{background:#1a0006;border-bottom:1px solid #9c1b32;padding:12px;text-align:center;font-size:13px}
+.apanel{width:min(760px,94%);margin:16px auto;background:#121212;border:1px solid #9c1b32;border-radius:16px;padding:18px}
+.arow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center}.arow .field{margin:4px 0}
+.abtn{border:0;border-radius:22px;padding:11px 16px;color:#fff;background:#c90025;font-weight:bold;cursor:pointer;margin:4px}.abtn.g{background:#383838}
+.err{color:#ff7185;font-size:13px;min-height:18px}
 </style></head>
-<body><div class="wrap">
-<header><div class="brand"><div class="logo"><img src="https://sanimgcdn.com/u/0f569d25b11c6866fa987eb76c7af8aa.jpg" alt="ROBUX DEALER logo" style="width:100%;height:100%;object-fit:cover;border-radius:11px;display:block"></div><div>ROBUX <span style="color:#ff2948">DEALER</span></div></div><div class="tag">ROBLOX TOP-UP STORE</div></header>
+<body><div id="adminRoot"></div><div class="wrap">
+<header><div class="brand"><div class="logo"><img src="https://sanimgcdn.com/u/0f569d25b11c6866fa987eb76c7af8aa.jpg" alt="ROBUX DEALER logo" style="width:100%;height:100%;object-fit:cover;border-radius:11px;display:block"></div><div>ROBUX <span style="color:#ff2948">DEALER</span></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><div class="tag">ROBLOX TOP-UP STORE</div><button type="button" class="abtn" id="loginBtn" style="margin:0">🔐 Admin Login</button></div></header>
 <main>
 <div class="hero"><div class="eyebrow">FAST • SIMPLE • WHATSAPP ORDERS</div><h1>ROBUX <span>DEALER</span></h1><p>Choose your Robux package, view payment details and send your order through WhatsApp.</p><a class="cta" href="#packages">VIEW PACKAGES</a></div>
-<section id="packages"><h2 class="heading">CHOOSE YOUR PACKAGE</h2><p class="sub">All prices in PKR — tax included.</p><div class="grid" id="packageGrid"></div></section>
+<section id="packages"><h2 class="heading">CHOOSE YOUR PACKAGE</h2><p class="sub">All prices in PKR — tax included.</p><div class="grid" id="packageGrid"></div><div id="taxBox"></div></section>
 <section><h2 class="heading">HOW TO ORDER</h2><p class="sub">Four easy steps</p><div class="steps"><div class="step"><b>01 — SELECT</b>Choose your Robux package.</div><div class="step"><b>02 — PAY</b>Use Easypaisa or JazzCash QR/account details.</div><div class="step"><b>03 — WHATSAPP</b>Continue to WhatsApp with your order details.</div><div class="step"><b>04 — SEND PROOF</b>Attach your payment screenshot in the WhatsApp chat.</div></div></section>
 <section id="payment"><h2 class="heading">PAYMENT METHODS</h2><p class="sub">Tap either button to switch payment details and QR code.</p><div class="payment">
 <div class="tabs"><button type="button" class="tab active" id="jazzTab">JazzCash</button><button type="button" class="tab" id="easyTab">Easypaisa</button></div>
 <div class="paygrid"><img class="qr" id="qrImage" src="https://sanimgcdn.com/u/cea152a3317aed9a60868167241d18e0.jpg" alt="JazzCash QR code"><div class="details"><b id="payHeading">JazzCash</b><br>Account number:<br><strong id="accountNumber">03037616533</strong><br><button type="button" class="copy" id="copyBtn">COPY NUMBER</button><br>Account title:<br><strong id="accountTitle">MUHAMMAD ABDULLAH SHAH</strong></div></div>
 <p class="note">Please verify the account and amount before paying. Never share your Roblox password or one-time codes. Orders are handled after manual payment verification.</p></div></section>
-</main></div><footer>© <span id="year"></span> ROBUX DEALER • WhatsApp: 03037616533<br>Independent seller page; not affiliated with or endorsed by Roblox.</footer>
+</main></div><footer>© <span id="year"></span> ROBUX DEALER • WhatsApp: 03037616533<br>Independent seller page; not affiliated with or endorsed by Roblox.<br><button type="button" class="admin-link" id="adminLink">Admin</button></footer><script type="application/json" id="pkgdata">{"packages": [{"robux": 40, "price": 250.0}, {"robux": 80, "price": 500.0}, {"robux": 120, "price": 750.0}, {"robux": 160, "price": 1000.0}, {"robux": 200, "price": 1250.0}, {"robux": 400, "price": 2500.0}, {"robux": 800, "price": 5000.0}, {"robux": 1000, "price": 6250.0}, {"robux": 1700, "price": 10625.0}, {"robux": 2000, "price": 12500.0}, {"robux": 4500, "price": 28125.0}], "auth": {"u": "admin", "h": "b3bab4157896b9f81405285f9786ac50f8ed8a7e16f283f175f12c9abe8795c3"}}</script>
 <div class="modalbg" id="modalBg"><div class="modal"><h3>Complete your order</h3><p id="picked" style="color:#ff7185;font-weight:bold"></p><label for="username">Roblox username</label><input id="username" class="field" maxlength="30" placeholder="Enter your Roblox username"><label for="method">Payment method</label><select id="method" class="field"><option>JazzCash</option><option>Easypaisa</option></select><div class="actions"><button class="cancel" id="cancelBtn">Cancel</button><button id="continueBtn">Continue to WhatsApp</button></div><p class="note">WhatsApp opens with your order details. Attach your payment screenshot manually before sending.</p></div></div>
 <script>
 "use strict";
-const packages=[40,80,120,160,200,400,800,1000,1700,2000,4500].map(n=>({robux:n,price:n*6.25}));
+const S=JSON.parse($0("pkgdata").textContent);function $0(i){return document.getElementById(i)}
 const waNumber="923037616533";
 let chosen=null, active="jazz";
 const $=id=>document.getElementById(id);
 $("year").textContent=new Date().getFullYear();
-$("packageGrid").innerHTML=packages.map(p=>`<article class="pkg"><div class="small">◆ ROBUX PACKAGE</div><div class="amount">${p.robux.toLocaleString("en-US")} <span style="color:#ffbd37">R$</span></div><div class="price">Rs. ${p.price.toLocaleString("en-US")}</div><button type="button" class="buy" data-robux="${p.robux}">ORDER NOW</button></article>`).join("");
+const fmt=n=>Number(n).toLocaleString("en-US");
+function renderGrid(){$("packageGrid").innerHTML=S.packages.map((p,i)=>`<article class="pkg"><div class="small">◆ ROBUX PACKAGE</div><div class="amount">${fmt(p.robux)} <span style="color:#ffbd37">R$</span></div><div class="price">Rs. ${fmt(p.price)}</div><button type="button" class="buy" data-i="${i}">ORDER NOW</button></article>`).join("")}
+renderGrid();
+function renderTax(){const b=$("taxBox");b.innerHTML="";if(typeof S.taxImg==="string"&&S.taxImg.startsWith("data:image/")){const i=new Image();i.src=S.taxImg;i.alt="Tax update notice";i.style.cssText="display:block;max-width:100%;width:min(600px,100%);margin:26px auto 0;border-radius:14px;border:1px solid #6a1024";b.appendChild(i)}}
+renderTax();
 function setPayment(method){
  active=method; const jazz=method==="jazz";
  $("payHeading").textContent=jazz?"JazzCash":"Easypaisa";
@@ -69,8 +80,8 @@ $("copyBtn").addEventListener("click",async()=>{
  catch(e){prompt("Copy this account number:",number);}
 });
 $("packageGrid").addEventListener("click",e=>{
- const btn=e.target.closest("button[data-robux]");if(!btn)return;
- const n=Number(btn.dataset.robux);chosen={robux:n,price:n*6.25};
+ const btn=e.target.closest("button[data-i]");if(!btn)return;
+ const p=S.packages[+btn.dataset.i];if(!p)return;const n=p.robux;chosen={robux:n,price:p.price};
  $("picked").textContent=`${n.toLocaleString("en-US")} Robux — Rs. ${chosen.price.toLocaleString("en-US")} (tax included)`;
  $("method").value=active==="jazz"?"JazzCash":"Easypaisa";$("modalBg").style.display="grid";
 });
@@ -84,4 +95,37 @@ $("continueBtn").addEventListener("click",()=>{
  window.open(`https://wa.me/${waNumber}?text=${msg}`,"_blank","noopener");
  $("modalBg").style.display="none";
 });
+
+/* ===== ADMIN ===== */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hash=async(u,p)=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("rd$26|"+u+"|"+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
+let fails=0,lockUntil=0,isAdmin=false;const root=$("adminRoot");
+function loginUI(){root.innerHTML=`<div class="modalbg" style="display:grid"><div class="modal"><h3>Admin Login</h3><label>Username</label><input id="lu" class="field" autocomplete="username"><label>Password</label><input id="lp" type="password" class="field" autocomplete="current-password"><div class="err" id="le"></div><div class="actions"><button class="cancel" id="lc">Cancel</button><button id="lg">Login</button></div></div></div>`;
+ $("lc").onclick=()=>root.innerHTML="";
+ const go=async()=>{if(Date.now()<lockUntil){$("le").textContent="Too many attempts. Wait 30 seconds.";return}
+  const h=await hash($("lu").value.trim(),$("lp").value);
+  if($("lu").value.trim()===S.auth.u&&h===S.auth.h){isAdmin=true;fails=0;panel()}
+  else{if(++fails>=5){lockUntil=Date.now()+30000;fails=0}$("le").textContent="Wrong username or password."}};
+ $("lg").onclick=go;$("lp").onkeydown=e=>{if(e.key==="Enter")go()}}
+function panel(){root.innerHTML=`<div class="bar">🔐 Admin mode — <button class="abtn g" id="lo">Logout</button></div><div class="apanel"><h3 style="margin:0 0 4px">Manage Packages</h3><p class="note" style="margin:0 0 10px">Robux amount aur price (Rs.) badlo, phir “Save &amp; Publish” dabao.</p><div id="rows"></div><div style="margin:12px 0"><b>Tax notice photo</b> (packages ke neeche dikhegi)<br><input type="file" accept="image/*" id="taxFile" style="margin:6px 0"> <button class="abtn g" id="taxDel">Remove photo</button></div><button class="abtn g" id="add">+ Add package</button><div class="err" id="ae"></div><button class="abtn" id="save">Save &amp; Publish</button><button class="abtn g" id="pw">Change password</button></div>`;
+ const rows=()=>{$("rows").innerHTML=S.packages.map((p,i)=>`<div class="arow"><input class="field" type="number" min="1" data-k="robux" data-i="${i}" value="${esc(p.robux)}" aria-label="Robux"><input class="field" type="number" min="0" step="any" data-k="price" data-i="${i}" value="${esc(p.price)}" aria-label="Price"><button class="abtn g" data-d="${i}">✕</button></div>`).join("")};
+ rows();
+ $("rows").oninput=e=>{const t=e.target;if(t.dataset.k){S.packages[+t.dataset.i][t.dataset.k]=Number(t.value)||0;renderGrid()}};
+ $("rows").onclick=e=>{const d=e.target.dataset.d;if(d!==undefined){S.packages.splice(+d,1);rows();renderGrid()}};
+ $("add").onclick=()=>{S.packages.push({robux:100,price:625});rows();renderGrid()};
+ $("taxFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=Math.min(900,im.width),h=Math.round(im.height*w/im.width),cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);S.taxImg=cv.toDataURL("image/jpeg",0.82);renderTax();$("ae").textContent="Photo lag gayi — ab Save & Publish dabao."};im.src=r.result};r.readAsDataURL(f)};
+ $("taxDel").onclick=()=>{delete S.taxImg;renderTax();$("taxFile").value="";$("ae").textContent="Photo hata di — Save & Publish dabao."};
+ $("lo").onclick=()=>{isAdmin=false;root.innerHTML="";location.reload()};
+ $("pw").onclick=async()=>{const p=prompt("New password (min 8 characters):");if(!p||p.length<8){if(p!==null)alert("Password too short.");return}S.auth.h=await hash(S.auth.u,p);alert("Password changed. Ab 'Save & Publish' dabao taake save ho jaye.")};
+ $("save").onclick=async()=>{const bad=S.packages.some(p=>!(p.robux>0)||!(p.price>=0));if(bad||!S.packages.length){$("ae").textContent="Har package me valid Robux aur price chahiye.";return}
+  S.packages.sort((a,b)=>a.robux-b.robux);
+  const art=await (window.claude&&claude.use?claude.use("artifact"):null);
+  if(!art){$("ae").textContent="Publish yahan available nahi hai. Site ke owner account se open karo.";return}
+  const c=document.documentElement.cloneNode(true);
+  c.querySelector("#pkgdata").textContent=JSON.stringify(S).replace(/</g,"\\u003c");
+  c.querySelector("#packageGrid").innerHTML="";c.querySelector("#taxBox").innerHTML="";c.querySelector("#adminRoot").innerHTML="";c.querySelector("#modalBg").removeAttribute("style");
+  c.querySelector("#qrImage").setAttribute("src","https://sanimgcdn.com/u/cea152a3317aed9a60868167241d18e0.jpg");
+  $("ae").textContent="Saving…";
+  try{await art.publish("<!DOCTYPE html>\n"+c.outerHTML)}catch(err){$("ae").textContent=(err&&err.code==="conflict")?"Kisi aur ne update kiya — page reload karo.":"Save nahi hua: "+((err&&(err.code||err.message))||"error")}}}
+$("loginBtn").onclick=$("adminLink").onclick=()=>isAdmin?panel():loginUI();
 </script></body></html>
